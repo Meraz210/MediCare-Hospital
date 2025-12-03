@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body>
+  <div id="app" class="app-root"><!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon">🏥</div>
+          <div>
+            <h1 id="hospital-name" class="hospital-name">MediCare Hospital</h1>
+            <p class="tagline">Comprehensive Healthcare Management</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="notifications-btn" class="btn-notif">🔔 Notifications</button>
+          <div class="profile">
+            <div class="avatar">AD</div>
+            <span class="profile-name">Admin User</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body"><!-- Sidebar -->
+      <aside class="sidebar">
+        <nav>
+          <div class="nav-item active" data-view="dashboard"><span class="nav-emoji">📊</span> <span id="nav-dashboard">Dashboard</span></div>
+          <div class="nav-item" data-view="patients"><span class="nav-emoji">👥</span> <span id="nav-patients">Patients</span></div>
+          <div class="nav-item" data-view="appointments"><span class="nav-emoji">📅</span> <span id="nav-appointments">Appointments</span></div>
+          <div class="nav-item" data-view="staff"><span class="nav-emoji">👨‍⚕️</span> <span id="nav-staff">Staff</span></div>
+          <div class="nav-item" data-view="departments"><span class="nav-emoji">🏢</span> <span>Departments</span></div>
+          <div class="nav-item" data-view="reports"><span class="nav-emoji">📈</span> <span>Reports</span></div>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboard-view">
+          <h2 id="dashboard-title" class="dashboard-title">Dashboard Overview</h2>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card" data-key="total-patients">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Total Patients</p>
+                  <p class="stat-value">1,247</p>
+                </div>
+                <div class="stat-icon">👥</div>
+              </div>
+              <p class="stat-sub">↑ 12% from last month</p>
+            </div>
+
+            <div class="stat-card" data-key="todays-appointments">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Today's Appointments</p>
+                  <p class="stat-value">48</p>
+                </div>
+                <div class="stat-icon">📅</div>
+              </div>
+              <p class="stat-sub">14 pending, 34 completed</p>
+            </div>
+
+            <div class="stat-card" data-key="active-staff">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Active Staff</p>
+                  <p class="stat-value">156</p>
+                </div>
+                <div class="stat-icon">👨‍⚕️</div>
+              </div>
+              <p class="stat-sub">45 doctors, 111 nurses</p>
+            </div>
+
+            <div class="stat-card" data-key="emergency-cases">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Emergency Cases</p>
+                  <p class="stat-value">8</p>
+                </div>
+                <div class="stat-icon">🚨</div>
+              </div>
+              <p class="stat-sub">3 critical, 5 stable</p>
+            </div>
+          </div>
+
+          <!-- Recent + Appointments -->
+          <div class="grid-two">
+            <section class="panel recent-patients">
+              <h3>Recent Patients</h3>
+              <div class="table-wrap">
+                <table class="patients-table">
+                  <thead>
+                    <tr>
+                      <th>Patient</th>
+                      <th>Status</th>
+                      <th>Room</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="patient-cell"><div class="patient-avatar">JS</div><span>John Smith</span></div></td>
+                      <td><span class="badge admitted">Admitted</span></td>
+                      <td>301</td>
+                    </tr>
+                    <tr>
+                      <td><div class="patient-cell"><div class="patient-avatar em">EM</div><span>Emma Martinez</span></div></td>
+                      <td><span class="badge treatment">Treatment</span></td>
+                      <td>205</td>
+                    </tr>
+                    <tr>
+                      <td><div class="patient-cell"><div class="patient-avatar mj">MJ</div><span>Michael Johnson</span></div></td>
+                      <td><span class="badge recovery">Recovery</span></td>
+                      <td>412</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel upcoming-appointments">
+              <h3>Upcoming Appointments</h3>
+              <div class="appointments-list">
+                <div class="appointment">
+                  <div class="appointment-left"><span class="appt-name">Sarah Williams</span><p class="appt-desc">Dr. Anderson - Cardiology</p></div>
+                  <div class="appointment-time">10:30 AM</div>
+                </div>
+
+                <div class="appointment">
+                  <div class="appointment-left"><span class="appt-name">Robert Chen</span><p class="appt-desc">Dr. Smith - Neurology</p></div>
+                  <div class="appointment-time">11:15 AM</div>
+                </div>
+
+                <div class="appointment">
+                  <div class="appointment-left"><span class="appt-name">Lisa Thompson</span><p class="appt-desc">Dr. Davis - Orthopedics</p></div>
+                  <div class="appointment-time">2:00 PM</div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Other Views -->
+        <div id="patients-view" class="hidden-view">
+          <h2>Patient Management</h2>
+          <div class="panel">Patient management interface coming soon...</div>
+        </div>
+
+        <div id="appointments-view" class="hidden-view">
+          <h2>Appointments</h2>
+          <div class="panel">Appointment management interface coming soon...</div>
+        </div>
+
+        <div id="staff-view" class="hidden-view">
+          <h2>Staff Directory</h2>
+          <div class="panel">Staff management interface coming soon...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/sdk-adapters.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
